@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CREATIVE08 — Full‑stack • Design • Motion</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-p6O1XoXQXf6t3+Xkz6s2V5Ih6b0n5VQaf4PjF2D5b3V0M+5qzJ6u/9p1F1pE6q6Yl8Y9b1zq2r1b2p3J4k5l6g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <meta name="description" content="Creative08 — Full‑stack web & app development, UI/UX, motion graphics, 2D animation and branding. Contact +2348028354309" />
+
+  <style>
+    :root{
+      --pepper: #D7263D; /* pepper red */
+      --bg: #ffffff;
+      --fg: #0b0b0b;
+      --muted: #6b7280;
+      --card: #f8fafc;
+      --glass: rgba(255,255,255,0.6);
+      --transition: 260ms cubic-bezier(.2,.9,.2,1);
+    }
+    .dark{ --bg:#07080a; --fg:#eef2f6; --muted:#9aa3ad; --card:#071017; --glass: rgba(8,10,12,0.6); }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      transition:background var(--transition), color var(--transition);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* layout container */
+    .container{max-width:1200px; margin:0 auto; padding:20px;}
+
+    /* Topbar */
+    header.topbar{position:fixed; top:0; left:0; right:0; backdrop-filter: blur(6px); background:var(--glass); border-bottom:1px solid rgba(0,0,0,0.04); z-index:60}
+    .topbar .inner{max-width:1200px; margin:0 auto; display:flex; align-items:center; gap:16px; padding:12px 20px}
+    .logo{display:flex; align-items:baseline; gap:6px; user-select:none}
+    .logo .creative{font-weight:800; font-family:Montserrat, Inter, sans-serif; font-size:20px; letter-spacing:0.6px;}
+    .logo .num{font-weight:800; color:var(--pepper); font-size:20px}
+    .nav{margin-left:auto; display:flex; align-items:center; gap:14px}
+    .nav a{color:inherit; text-decoration:none; font-weight:600; font-size:14px; opacity:0.92}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; cursor:pointer; transition:transform var(--transition); font-weight:700}
+    .btn.primary{background:var(--pepper); color:#fff}
+    .btn.ghost{background:transparent; border:1px solid rgba(0,0,0,0.06); padding:8px 10px}
+
+    /* Hero */
+    .hero{display:grid; grid-template-columns:1fr; gap:28px; align-items:center; padding:110px 20px 40px}
+    .lead{font-size:28px; line-height:1.03; font-weight:800}
+    .sub{color:var(--muted); margin-top:12px; max-width:54ch}
+    .hero-ctas{display:flex; gap:12px; margin-top:18px}
+
+    /* device mock */
+    .mock{border-radius:20px; overflow:hidden; box-shadow:0 10px 40px rgba(2,6,23,0.12); background:linear-gradient(135deg,#f7f9fb,#fff)}
+    .mock .image{height:320px; background-size:cover; background-position:center}
+
+    /* Services */
+    .services{display:grid; grid-template-columns:repeat(1,1fr); gap:14px; margin-top:30px}
+    .card{background:var(--card); border-radius:14px; padding:18px; box-shadow:0 6px 18px rgba(2,6,23,0.06); border:1px solid rgba(0,0,0,0.04)}
+    .card h3{margin:0 0 6px}
+    .card p{margin:0 0 10px; color:var(--muted)}
+    .icon{width:48px; height:48px; display:grid; place-items:center; border-radius:10px; background:rgba(215,38,61,0.08); color:var(--pepper); font-size:18px}
+
+    /* Portfolio */
+    .portfolio{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:20px}
+    .pf-item{position:relative; overflow:hidden; border-radius:12px}
+    .pf-item img{width:100%; height:220px; object-fit:cover; display:block; transform:scale(1); transition:transform 380ms ease}
+    .pf-item:hover img{transform:scale(1.06)}
+    .pf-tag{position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,0.6); color:#fff; padding:8px 10px; border-radius:8px; font-weight:700; font-size:13px}
+
+    /* Pricing */
+    .pricing{display:grid; grid-template-columns:repeat(1,1fr); gap:12px; margin-top:20px}
+    .price{padding:16px; border-radius:12px; background:var(--card);}
+    .price .amount{font-weight:800; font-size:18px}
+    .price small{color:var(--muted)}
+
+    /* About */
+    .about-grid{display:grid; grid-template-columns:1fr; gap:12px; margin-top:20px}
+
+    /* Contact */
+    .contact{display:grid; grid-template-columns:1fr; gap:12px; margin-top:20px}
+    form input, form textarea{width:100%; padding:12px; border-radius:10px; border:1px solid rgba(0,0,0,0.06); background:transparent; color:var(--fg)}
+    .submit{background:var(--pepper); color:#fff; padding:12px 14px; border-radius:10px; border:none; font-weight:700; cursor:pointer}
+
+    footer{margin-top:34px; padding:20px 0; border-top:1px solid rgba(0,0,0,0.06); color:var(--muted)}
+
+    /* small screens adjustments */
+    @media(min-width:720px){
+      .hero{grid-template-columns:1fr 520px}
+      .services{grid-template-columns:repeat(3,1fr)}
+      .portfolio{grid-template-columns:repeat(3,1fr)}
+      .pricing{grid-template-columns:repeat(3,1fr)}
+      .about-grid{grid-template-columns:1fr 1fr}
+      .contact{grid-template-columns:1fr 420px}
+    }
+
+    /* Loader */
+    .loader-overlay{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bg); z-index:120; transition:opacity 280ms ease}
+    .loader-ring{width:96px; height:96px; border-radius:999px; border:8px solid var(--pepper); border-right-color:transparent; display:grid; place-items:center; font-weight:800; color:var(--pepper); animation:spin 1.4s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* subtle reveals */
+    .reveal{opacity:0; transform:translateY(10px); transition:opacity 420ms var(--transition), transform 420ms var(--transition)}
+    .reveal.show{opacity:1; transform:translateY(0)}
+
+    /* accessibility focus */
+    a:focus, button:focus, input:focus{outline:3px solid rgba(215,38,61,0.14); outline-offset:2px}
+
+  </style>
+</head>
+<body>
+
+  <!-- Loader -->
+  <div id="loader" class="loader-overlay" role="status" aria-hidden="false">
+    <div style="text-align:center">
+      <div class="loader-ring">08</div>
+      <div style="margin-top:12px; color:var(--muted)">CREATIVE08 — Building bold digital products</div>
+    </div>
+  </div>
+
+  <header class="topbar" role="banner">
+    <div class="inner">
+      <div class="logo" aria-label="Creative08 logo">
+        <div class="creative" id="logo-creative">CREATIVE</div>
+        <div class="num">08</div>
+      </div>
+
+      <nav class="nav" role="navigation" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <button id="themeToggle" class="btn ghost" aria-pressed="false" title="Toggle dark mode"><i class="fa-regular fa-moon"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <h1 class="lead reveal">We design & build modern web & mobile products — <span style="color:var(--pepper)">fast, beautiful, reliable.</span></h1>
+        <p class="sub reveal">Creative08 combines product thinking, engineering excellence, and striking motion to help businesses scale and stand out. We deliver responsive-first, performance-minded solutions with motion-led storytelling that converts.</p>
+
+        <div class="hero-ctas reveal">
+          <a class="btn primary" href="https://wa.me/2348028354309" aria-label="Message Creative08 on WhatsApp"><i class="fab fa-whatsapp"></i> Message on WhatsApp</a>
+          <a class="btn ghost" href="#portfolio">View portfolio</a>
+        </div>
+
+        <div style="margin-top:18px" class="reveal">
+          <strong>Why choose our services?</strong>
+          <ul style="margin-top:10px; color:var(--muted);">
+            <li>End-to-end delivery — from research & UX to deployment & maintenance.</li>
+            <li>Responsive-first development: polished on mobile, tablet & desktop.</li>
+            <li>Motion & video that improves brand recall and conversion.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mock reveal" aria-hidden="true">
+        <div class="image" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60');"></div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" aria-labelledby="services-heading" style="margin-top:8px">
+      <h2 id="services-heading">Services we offer</h2>
+      <p style="color:var(--muted); margin-top:6px">We cover the full product lifecycle — here’s what each service brings to your business.</p>
+
+      <div class="services" style="margin-top:12px">
+        <article class="card reveal" aria-labelledby="s1">
+          <div style="display:flex; gap:12px; align-items:flex-start">
+            <div class="icon"><i class="fa-solid fa-code"></i></div>
+            <div>
+              <h3 id="s1">Full‑stack Web & App Development</h3>
+              <p>Build reliable web platforms and cross-platform mobile apps. Scalable architecture, APIs, testing and DevOps.</p>
+              <ul style="color:var(--muted); margin-top:8px;">
+                <li>React / Next.js, Node, REST & GraphQL</li>
+                <li>Mobile: React Native / Flutter</li>
+                <li>Hosting, CI/CD & monitoring</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" aria-labelledby="s2">
+          <div style="display:flex; gap:12px; align-items:flex-start">
+            <div class="icon"><i class="fa-solid fa-vector-square"></i></div>
+            <div>
+              <h3 id="s2">UI / UX Design</h3>
+              <p>Research-led design, prototypes, and design systems that speed up development and improve usability.</p>
+              <ul style="color:var(--muted); margin-top:8px;">
+                <li>Figma / Adobe XD prototyping</li>
+                <li>Usability testing & accessibility</li>
+                <li>Design handoff & assets</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <article class="card reveal" aria-labelledby="s3">
+          <div style="display:flex; gap:12px; align-items:flex-start">
+            <div class="icon"><i class="fa-solid fa-paint-brush"></i></div>
+            <div>
+              <h3 id="s3">Graphics, Motion & Video</h3>
+              <p>Brand identity, 2D animation, motion graphics and video that bring your story to life and boost engagement.</p>
+              <ul style="color:var(--muted); margin-top:8px;">
+                <li>Branding & visual identity</li>
+                <li>2D animation, explainer videos & VFX</li>
+                <li>Social cutdowns & promotional edits</li>
+              </ul>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" aria-labelledby="portfolio-heading" style="margin-top:26px">
+      <div style="display:flex; justify-content:space-between; align-items:center">
+        <h2 id="portfolio-heading">Selected portfolio</h2>
+        <p style="color:var(--muted);">Examples matching our core skills: web, ui, branding, motion</p>
+      </div>
+
+      <div class="portfolio" style="margin-top:12px">
+        <a class="pf-item" href="#contact">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=60" alt="E‑Commerce Platform UI">
+          <div class="pf-tag">Web App</div>
+        </a>
+
+        <a class="pf-item" href="#contact">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=60" alt="Fintech Dashboard UI">
+          <div class="pf-tag">UI/UX</div>
+        </a>
+
+        <a class="pf-item" href="#contact">
+          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=60" alt="Branding project">
+          <div class="pf-tag">Branding</div>
+        </a>
+
+        <a class="pf-item" href="#contact">
+          <img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?auto=format&fit=crop&w=1200&q=60" alt="Promo animation still">
+          <div class="pf-tag">Animation</div>
+        </a>
+
+        <a class="pf-item" href="#contact">
+          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=60" alt="Mobile app screenshots">
+          <div class="pf-tag">Mobile</div>
+        </a>
+
+        <a class="pf-item" href="#contact">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=60" alt="Explainer video still">
+          <div class="pf-tag">Video</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" aria-labelledby="pricing-heading" style="margin-top:28px">
+      <h2 id="pricing-heading">Pricing (starter estimates)</h2>
+      <p style="color:var(--muted);">Transparent starter prices — final quotes after scoping. Prices shown in NGN, USD & EUR.</p>
+
+      <div class="pricing" style="margin-top:12px">
+        <div class="price card reveal">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <div>
+              <div style="font-weight:800">Starter</div>
+              <small>Small sites, landing pages, basic branding</small>
+            </div>
+            <div style="text-align:right">
+              <div class="amount">₦40,000</div>
+              <small>$50 • €47</small>
+            </div>
+          </div>
+          <ul style="color:var(--muted); margin-top:10px">
+            <li>Responsive build</li>
+            <li>1 design round + 1 revision</li>
+            <li>Deployment & support (7 days)</li>
+          </ul>
+        </div>
+
+        <div class="price card reveal">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <div>
+              <div style="font-weight:800">Business</div>
+              <small>Small businesses & established brands</small>
+            </div>
+            <div style="text-align:right">
+              <div class="amount">₦180,000</div>
+              <small>$220 • €205</small>
+            </div>
+          </div>
+          <ul style="color:var(--muted); margin-top:10px">
+            <li>Custom UI/UX</li>
+            <li>2 design rounds + 2 revisions</li>
+            <li>Performance optimisation</li>
+          </ul>
+        </div>
+
+        <div class="price card reveal">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <div>
+              <div style="font-weight:800">Enterprise</div>
+              <small>Complex products & long-term retainers</small>
+            </div>
+            <div style="text-align:right">
+              <div class="amount">₦650,000</div>
+              <small>$800 • €740</small>
+            </div>
+          </div>
+          <ul style="color:var(--muted); margin-top:10px">
+            <li>Full product & engineering team</li>
+            <li>Design systems & handoff</li>
+            <li>Retainers & SLAs available</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" style="margin-top:28px">
+      <h2>About Creative08</h2>
+      <p style="color:var(--muted); max-width:66ch">Creative08 is a results-driven studio combining engineering, creative design and motion to help brands reach customers through elegant product experiences and memorable visuals. We focus on strong UX, careful engineering choices, and motion-driven storytelling that improves conversions.</p>
+
+      <div class="about-grid" style="margin-top:12px">
+        <div class="card reveal">
+          <div style="font-weight:700">Fast delivery</div>
+          <p style="color:var(--muted); margin-top:6px">Agile sprints, clear milestones and regular demos so you always know progress.</p>
+        </div>
+
+        <div class="card reveal">
+          <div style="font-weight:700">Technical excellence</div>
+          <p style="color:var(--muted); margin-top:6px">Maintainable code, automated tests and hosting best practices to keep your product stable.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" style="margin-top:28px">
+      <h2>Contact</h2>
+      <div style="display:flex; gap:18px; flex-direction:column;">
+        <div class="card reveal">
+          <div style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap">
+            <div>
+              <div style="font-weight:800">Start a project</div>
+              <div style="color:var(--muted); margin-top:6px">Quick response via WhatsApp or email.</div>
+            </div>
+            <div style="display:flex; gap:10px; align-items:center">
+              <a class="btn primary" href="https://wa.me/2348028354309"><i class="fab fa-whatsapp"></i> +234 802 835 4309</a>
+              <a class="btn ghost" href="mailto:franklinejiogu4@gmail.com"><i class="fa-regular fa-envelope"></i> franklinejiogu4@gmail.com</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <form onsubmit="handleSubmit(event)">
+            <input id="name" name="name" placeholder="Your name" required />
+            <input id="email" name="email" placeholder="Your email" type="email" required style="margin-top:10px" />
+            <textarea id="message" name="message" placeholder="Brief project description" rows="4" required style="margin-top:10px"></textarea>
+            <div style="display:flex; gap:8px; margin-top:10px; align-items:center">
+              <button class="submit" type="submit">Start conversation</button>
+              <small style="color:var(--muted)">Or message us directly on WhatsApp.</small>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap">
+        <div style="display:flex; gap:10px; align-items:center">
+          <div style="font-weight:800; font-family:Montserrat, Inter, sans-serif">CREATIVE<span style="color:var(--pepper)">08</span></div>
+          <div style="color:var(--muted)">© <span id="year"></span> Creative08</div>
+        </div>
+
+        <div style="display:flex; gap:10px; align-items:center">
+          <a href="#portfolio" style="color:var(--muted); text-decoration:none">Portfolio</a>
+          <a href="https://wa.me/2348028354309" style="color:var(--muted); text-decoration:none">WhatsApp</a>
+          <a href="mailto:franklinejiogu4@gmail.com" style="color:var(--muted); text-decoration:none">Email</a>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Initial theme setup
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const saved = localStorage.getItem('creative08:dark');
+    const root = document.documentElement;
+    function applyTheme(isDark){
+      if(isDark) document.body.classList.add('dark'); else document.body.classList.remove('dark');
+      document.getElementById('themeToggle').setAttribute('aria-pressed', isDark);
+    }
+    let dark = saved === null ? prefersDark : saved === '1';
+    applyTheme(dark);
+
+    document.getElementById('themeToggle').addEventListener('click', ()=>{
+      dark = !dark; localStorage.setItem('creative08:dark', dark ? '1' : '0'); applyTheme(dark);
+    });
+
+    // Loader hide after content loads
+    window.addEventListener('load', ()=>{
+      const loader = document.getElementById('loader');
+      setTimeout(()=>{ loader.style.opacity = '0'; loader.setAttribute('aria-hidden','true'); setTimeout(()=>loader.remove(),350); }, 900);
+    });
+
+    // Reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
+    }, {threshold:0.12});
+    revealEls.forEach(el=>io.observe(el));
+
+    // Form submit -> open WhatsApp with prefilled message
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = encodeURIComponent(document.getElementById('name').value.trim());
+      const email = encodeURIComponent(document.getElementById('email').value.trim());
+      const message = encodeURIComponent(document.getElementById('message').value.trim());
+      const text = `Hello Creative08! I am ${name} (${email}). ${message}`;
+      const url = `https://wa.me/2348028354309?text=${text}`;
+      window.open(url, '_blank');
+    }
+
+    // Fill footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Small accessibility enhancement: focus first link when pressing 's'
+    window.addEventListener('keydown', (e)=>{ if(e.key === 's' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); document.querySelector('a[href="#services"]').focus(); } });
+  </script>
+</body>
+</html>
