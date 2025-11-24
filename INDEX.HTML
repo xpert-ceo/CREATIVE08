@@ -2,139 +2,197 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
   <title>CREATIVE08 — Full‑stack • Design • Motion</title>
 
-  <!-- Google Fonts -->
+  <!-- Fonts + Icons -->
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-p6O1XoXQXf6t3+Xkz6s2V5Ih6b0n5VQaf4PjF2D5b3V0M+5qzJ6u/9p1F1pE6q6Yl8Y9b1zq2r1b2p3J4k5l6g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <meta name="description" content="Creative08 — Full‑stack web & app development, UI/UX, motion graphics, 2D animation and branding. Contact +2348028354309" />
 
   <style>
+    /* ---------- Root / Responsive typography ---------- */
     :root{
-      --pepper: #D7263D; /* pepper red */
-      --bg: #ffffff;
-      --fg: #0b0b0b;
-      --muted: #6b7280;
-      --card: #f8fafc;
-      --glass: rgba(255,255,255,0.6);
-      --transition: 260ms cubic-bezier(.2,.9,.2,1);
+      --pepper:#D7263D;
+      --bg:#ffffff;
+      --fg:#0b0b0b;
+      --muted:#6b7280;
+      --card:#f8fafc;
+      --glass:rgba(255,255,255,0.6);
+      --transition:300ms cubic-bezier(.2,.9,.2,1);
+      --max-width:1180px;
+      --radius:14px;
     }
-    .dark{ --bg:#07080a; --fg:#eef2f6; --muted:#9aa3ad; --card:#071017; --glass: rgba(8,10,12,0.6); }
+    body.dark{ --bg:#07080a; --fg:#eef2f6; --muted:#9aa3ad; --card:#071017; --glass:rgba(8,10,12,0.6); }
 
     *{box-sizing:border-box}
-    html,body{height:100%}
-    body{
-      margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-      background:var(--bg); color:var(--fg); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
-      transition:background var(--transition), color var(--transition);
-      -webkit-tap-highlight-color: transparent;
-    }
+    html,body{height:100%; width:100%;}
+    body{margin:0; background:var(--bg); color:var(--fg); font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; transition:background var(--transition), color var(--transition);}
 
-    /* layout container */
-    .container{max-width:1200px; margin:0 auto; padding:20px;}
+    /* fluid type */
+    html{font-size:clamp(14px, 1.6vw, 18px);} /* scales between small and large screens */
 
-    /* Topbar */
-    header.topbar{position:fixed; top:0; left:0; right:0; backdrop-filter: blur(6px); background:var(--glass); border-bottom:1px solid rgba(0,0,0,0.04); z-index:60}
-    .topbar .inner{max-width:1200px; margin:0 auto; display:flex; align-items:center; gap:16px; padding:12px 20px}
-    .logo{display:flex; align-items:baseline; gap:6px; user-select:none}
-    .logo .creative{font-weight:800; font-family:Montserrat, Inter, sans-serif; font-size:20px; letter-spacing:0.6px;}
-    .logo .num{font-weight:800; color:var(--pepper); font-size:20px}
-    .nav{margin-left:auto; display:flex; align-items:center; gap:14px}
-    .nav a{color:inherit; text-decoration:none; font-weight:600; font-size:14px; opacity:0.92}
-    .btn{display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:8px; cursor:pointer; transition:transform var(--transition); font-weight:700}
+    img{max-width:100%; display:block}
+    a{color:inherit}
+
+    .container{max-width:var(--max-width); margin:0 auto; padding:20px}
+
+    /* ---------- Topbar ---------- */
+    header.topbar{position:sticky; top:0; left:0; right:0; z-index:120; backdrop-filter:blur(8px); background:linear-gradient(180deg, var(--glass), rgba(255,255,255,0.3)); border-bottom:1px solid rgba(0,0,0,0.06)}
+    header .inner{max-width:var(--max-width); margin:0 auto; display:flex; align-items:center; gap:12px; padding:12px 18px}
+    .logo{display:flex; align-items:baseline; gap:8px}
+    .logo .creative{font-weight:800; font-family:Montserrat, Inter; font-size:1.05rem}
+    .logo .num{font-weight:900; color:var(--pepper); font-size:1.05rem}
+
+    nav.main{margin-left:auto; display:flex; align-items:center; gap:12px}
+    nav.main a{font-weight:600; text-decoration:none; padding:6px 8px; border-radius:8px}
+    nav.main a:hover{background:rgba(0,0,0,0.04)}
+
+    .theme-toggle{background:transparent; border:1px solid rgba(0,0,0,0.06); padding:8px; border-radius:8px; cursor:pointer}
+
+    .hamburger{display:none; margin-left:auto; background:transparent; border:0; padding:8px; font-size:18px}
+
+    /* ---------- Hero ---------- */
+    .hero{display:grid; grid-template-columns:1fr; gap:18px; align-items:center; padding:100px 20px 28px}
+    .hero-left{max-width:64ch}
+    .eyebrow{display:inline-block; background:rgba(215,38,61,0.09); color:var(--pepper); padding:6px 10px; border-radius:999px; font-weight:700; font-size:0.9rem}
+    h1.lead{font-size:clamp(1.6rem, 3.6vw, 2.8rem); margin:12px 0; line-height:1.03}
+    p.lead-sub{color:var(--muted); margin:10px 0 12px}
+    .ctas{display:flex; gap:12px; flex-wrap:wrap}
+    .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:10px; cursor:pointer; font-weight:700; border:0}
     .btn.primary{background:var(--pepper); color:#fff}
-    .btn.ghost{background:transparent; border:1px solid rgba(0,0,0,0.06); padding:8px 10px}
+    .btn.ghost{background:transparent; border:1px solid rgba(0,0,0,0.06)}
 
-    /* Hero */
-    .hero{display:grid; grid-template-columns:1fr; gap:28px; align-items:center; padding:110px 20px 40px}
-    .lead{font-size:28px; line-height:1.03; font-weight:800}
-    .sub{color:var(--muted); margin-top:12px; max-width:54ch}
-    .hero-ctas{display:flex; gap:12px; margin-top:18px}
+    .hero-right{border-radius:var(--radius); overflow:hidden; box-shadow:0 18px 60px rgba(2,6,23,0.12);}
+    .hero-mock{height:320px; background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60'); background-size:cover; background-position:center}
 
-    /* device mock */
-    .mock{border-radius:20px; overflow:hidden; box-shadow:0 10px 40px rgba(2,6,23,0.12); background:linear-gradient(135deg,#f7f9fb,#fff)}
-    .mock .image{height:320px; background-size:cover; background-position:center}
+    /* persuasive strip */
+    .strip{display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; align-items:center}
+    .badge{background:linear-gradient(90deg, rgba(34,197,94,0.12), rgba(215,38,61,0.06)); padding:8px 12px; border-radius:12px; font-weight:700}
 
-    /* Services */
-    .services{display:grid; grid-template-columns:repeat(1,1fr); gap:14px; margin-top:30px}
-    .card{background:var(--card); border-radius:14px; padding:18px; box-shadow:0 6px 18px rgba(2,6,23,0.06); border:1px solid rgba(0,0,0,0.04)}
+    /* ---------- Services & Cards ---------- */
+    .grid-3{display:grid; grid-template-columns:repeat(1,1fr); gap:14px}
+    .card{background:var(--card); border-radius:12px; padding:16px; box-shadow:0 12px 34px rgba(2,6,23,0.06); border:1px solid rgba(0,0,0,0.04)}
     .card h3{margin:0 0 6px}
-    .card p{margin:0 0 10px; color:var(--muted)}
     .icon{width:48px; height:48px; display:grid; place-items:center; border-radius:10px; background:rgba(215,38,61,0.08); color:var(--pepper); font-size:18px}
 
-    /* Portfolio */
-    .portfolio{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:20px}
+    /* ---------- Portfolio ---------- */
+    .portfolio{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
     .pf-item{position:relative; overflow:hidden; border-radius:12px}
-    .pf-item img{width:100%; height:220px; object-fit:cover; display:block; transform:scale(1); transition:transform 380ms ease}
+    .pf-item img{height:180px; width:100%; object-fit:cover; transition:transform 420ms ease}
     .pf-item:hover img{transform:scale(1.06)}
-    .pf-tag{position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,0.6); color:#fff; padding:8px 10px; border-radius:8px; font-weight:700; font-size:13px}
+    .pf-tag{position:absolute; left:12px; bottom:12px; background:rgba(0,0,0,0.6); color:#fff; padding:8px 10px; border-radius:8px; font-weight:700}
 
-    /* Pricing */
-    .pricing{display:grid; grid-template-columns:repeat(1,1fr); gap:12px; margin-top:20px}
-    .price{padding:16px; border-radius:12px; background:var(--card);}
-    .price .amount{font-weight:800; font-size:18px}
-    .price small{color:var(--muted)}
+    /* ---------- Pricing / Installments ---------- */
+    .pricing{display:grid; grid-template-columns:repeat(1,1fr); gap:12px}
+    .price{padding:14px; border-radius:12px}
+    .plan{display:flex; justify-content:space-between; align-items:center; gap:8px}
+    .installments{margin-top:12px; display:flex; gap:8px; flex-wrap:wrap}
+    .pill{background:rgba(0,0,0,0.04); padding:8px 10px; border-radius:8px; font-weight:700}
 
-    /* About */
-    .about-grid{display:grid; grid-template-columns:1fr; gap:12px; margin-top:20px}
+    table.price-table{width:100%; border-collapse:collapse; margin-top:10px}
+    table.price-table th, table.price-table td{padding:10px; text-align:left; border-bottom:1px solid rgba(0,0,0,0.06)}
 
-    /* Contact */
-    .contact{display:grid; grid-template-columns:1fr; gap:12px; margin-top:20px}
-    form input, form textarea{width:100%; padding:12px; border-radius:10px; border:1px solid rgba(0,0,0,0.06); background:transparent; color:var(--fg)}
-    .submit{background:var(--pepper); color:#fff; padding:12px 14px; border-radius:10px; border:none; font-weight:700; cursor:pointer}
+    /* ---------- Contact & CTAs ---------- */
+    form{display:flex; flex-direction:column; gap:10px}
+    input, textarea{padding:12px; border-radius:10px; border:1px solid rgba(0,0,0,0.06); background:transparent; color:var(--fg)}
+    .sticky-cta{position:fixed; right:18px; bottom:18px; z-index:120}
 
-    footer{margin-top:34px; padding:20px 0; border-top:1px solid rgba(0,0,0,0.06); color:var(--muted)}
+    /* ---------- Extras: testimonials & trust ---------- */
+    .trust{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+    .testi{background:var(--card); padding:12px; border-radius:12px; box-shadow:0 8px 30px rgba(2,6,23,0.06);}
 
-    /* small screens adjustments */
-    @media(min-width:720px){
-      .hero{grid-template-columns:1fr 520px}
-      .services{grid-template-columns:repeat(3,1fr)}
-      .portfolio{grid-template-columns:repeat(3,1fr)}
-      .pricing{grid-template-columns:repeat(3,1fr)}
-      .about-grid{grid-template-columns:1fr 1fr}
-      .contact{grid-template-columns:1fr 420px}
-    }
+    /* ---------- Footer ---------- */
+    footer{margin-top:34px; padding:22px 0; border-top:1px solid rgba(0,0,0,0.06); color:var(--muted)}
 
-    /* Loader */
-    .loader-overlay{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bg); z-index:120; transition:opacity 280ms ease}
-    .loader-ring{width:96px; height:96px; border-radius:999px; border:8px solid var(--pepper); border-right-color:transparent; display:grid; place-items:center; font-weight:800; color:var(--pepper); animation:spin 1.4s linear infinite}
+    /* ---------- Loader ---------- */
+    .loader{position:fixed; inset:0; display:flex; align-items:center; justify-content:center; background:var(--bg); z-index:200}
+    .loader .ring{width:92px; height:92px; border-radius:999px; border:8px solid var(--pepper); border-right-color:transparent; display:grid; place-items:center; color:var(--pepper); animation:spin 1.3s linear infinite}
     @keyframes spin{to{transform:rotate(360deg)}}
 
-    /* subtle reveals */
-    .reveal{opacity:0; transform:translateY(10px); transition:opacity 420ms var(--transition), transform 420ms var(--transition)}
-    .reveal.show{opacity:1; transform:translateY(0)}
+    /* ---------- Reveal & small fixes ---------- */
+    .reveal{opacity:0; transform:translateY(10px); transition:opacity 480ms var(--transition), transform 480ms var(--transition)}
+    .reveal.show{opacity:1; transform:none}
 
-    /* accessibility focus */
-    a:focus, button:focus, input:focus{outline:3px solid rgba(215,38,61,0.14); outline-offset:2px}
+    /* ---------- Responsive breakpoints ---------- */
+    @media(min-width:720px){
+      .hero{grid-template-columns:1fr 520px}
+      .grid-3{grid-template-columns:repeat(3,1fr)}
+      .portfolio{grid-template-columns:repeat(3,1fr)}
+      .pricing{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* ultra-small devices (320px - 360px) */
+    @media(max-width:400px){
+      html{font-size:13px}
+      .hero{padding:72px 12px 18px}
+      .pf-item img{height:130px}
+      .hero-mock{height:180px}
+      .hamburger{display:block}
+      nav.main{display:none}
+      .btn{width:100%}
+      header .inner{padding:10px}
+      .logo .creative{font-size:0.95rem}
+    }
+
+    /* very large screens (4k and above) */
+    @media(min-width:2500px){
+      :root{--max-width:2200px}
+      html{font-size:20px}
+      .hero-mock{height:700px}
+    }
+
+    /* prevent accidental horizontal scroll */
+    html,body{overflow-x:hidden}
+
+    /* small animations */
+    .pulse{animation:pulse 2.6s ease-in-out infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
+
+    /* modal */
+    .modal-backdrop{position:fixed; inset:0; background:rgba(2,6,23,0.6); display:flex; align-items:center; justify-content:center; z-index:300}
+    .modal{background:var(--card); padding:18px; border-radius:12px; width:92%; max-width:540px}
 
   </style>
 </head>
 <body>
 
-  <!-- Loader -->
-  <div id="loader" class="loader-overlay" role="status" aria-hidden="false">
+  <!-- LOADER -->
+  <div id="loader" class="loader" role="status" aria-live="polite">
     <div style="text-align:center">
-      <div class="loader-ring">08</div>
-      <div style="margin-top:12px; color:var(--muted)">CREATIVE08 — Building bold digital products</div>
+      <div class="ring">08</div>
+      <div style="margin-top:11px; color:var(--muted)">CREATIVE08 — Building bold digital products</div>
     </div>
   </div>
 
+  <!-- TOPBAR -->
   <header class="topbar" role="banner">
     <div class="inner">
-      <div class="logo" aria-label="Creative08 logo">
-        <div class="creative" id="logo-creative">CREATIVE</div>
+      <div class="logo" aria-hidden="false">
+        <div class="creative">CREATIVE</div>
         <div class="num">08</div>
       </div>
 
-      <nav class="nav" role="navigation" aria-label="Main navigation">
+      <nav class="main" aria-label="Main navigation">
         <a href="#services">Services</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#pricing">Pricing</a>
         <a href="#contact">Contact</a>
-        <button id="themeToggle" class="btn ghost" aria-pressed="false" title="Toggle dark mode"><i class="fa-regular fa-moon"></i></button>
+        <button id="themeToggle" class="theme-toggle" aria-pressed="false" title="Toggle theme" aria-label="Toggle dark mode"><i id="themeIcon" class="fa-regular fa-moon"></i></button>
+      </nav>
+
+      <button id="hamburger" class="hamburger" aria-expanded="false" aria-controls="mobileMenu" title="Open menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+
+    <!-- mobile menu -->
+    <div id="mobileMenu" style="display:none; padding:12px 18px; border-top:1px solid rgba(0,0,0,0.04)">
+      <nav style="display:flex; flex-direction:column; gap:8px">
+        <a href="#services">Services</a>
+        <a href="#portfolio">Portfolio</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a href="https://wa.me/2348028354309" class="btn primary">Message on WhatsApp</a>
       </nav>
     </div>
   </header>
@@ -143,199 +201,176 @@
 
     <!-- HERO -->
     <section class="hero">
-      <div>
+      <div class="hero-left">
+        <div class="eyebrow">Full‑stack • Design • Motion</div>
         <h1 class="lead reveal">We design & build modern web & mobile products — <span style="color:var(--pepper)">fast, beautiful, reliable.</span></h1>
-        <p class="sub reveal">Creative08 combines product thinking, engineering excellence, and striking motion to help businesses scale and stand out. We deliver responsive-first, performance-minded solutions with motion-led storytelling that converts.</p>
+        <p class="lead-sub reveal">Creative08 blends product thinking, engineering excellence and motion-led visuals to help brands scale. Responsive-first, performance-minded and conversion-focused.</p>
 
-        <div class="hero-ctas reveal">
-          <a class="btn primary" href="https://wa.me/2348028354309" aria-label="Message Creative08 on WhatsApp"><i class="fab fa-whatsapp"></i> Message on WhatsApp</a>
-          <a class="btn ghost" href="#portfolio">View portfolio</a>
+        <div class="ctas reveal">
+          <a href="https://wa.me/2348028354309" class="btn primary pulse"><i class="fab fa-whatsapp"></i> Message on WhatsApp</a>
+          <button class="btn ghost" onclick="document.getElementById('pricing').scrollIntoView({behavior:'smooth'})">See pricing & plans</button>
         </div>
 
-        <div style="margin-top:18px" class="reveal">
-          <strong>Why choose our services?</strong>
-          <ul style="margin-top:10px; color:var(--muted);">
-            <li>End-to-end delivery — from research & UX to deployment & maintenance.</li>
-            <li>Responsive-first development: polished on mobile, tablet & desktop.</li>
-            <li>Motion & video that improves brand recall and conversion.</li>
+        <div class="strip reveal" style="margin-top:14px">
+          <div class="badge">Free consultation — 30 mins</div>
+          <div style="color:var(--muted)">Pay in instalments • 7‑day fast support • Secured delivery</div>
+        </div>
+
+        <!-- persuasive bullets -->
+        <div style="margin-top:16px; color:var(--muted)" class="reveal">
+          <strong>Why hire Creative08?</strong>
+          <ul style="margin-top:8px">
+            <li>End‑to‑end delivery: research → design → engineering → deploy.</li>
+            <li>Performance & accessibility baked in; sites that load fast.</li>
+            <li>Motion and video that increase attention and conversions.</li>
           </ul>
         </div>
       </div>
 
-      <div class="mock reveal" aria-hidden="true">
-        <div class="image" style="background-image:url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=60');"></div>
+      <div class="hero-right reveal" aria-hidden="true">
+        <div class="hero-mock" role="img" aria-label="App & product showcase"></div>
       </div>
     </section>
 
     <!-- SERVICES -->
-    <section id="services" aria-labelledby="services-heading" style="margin-top:8px">
-      <h2 id="services-heading">Services we offer</h2>
-      <p style="color:var(--muted); margin-top:6px">We cover the full product lifecycle — here’s what each service brings to your business.</p>
+    <section id="services" style="margin-top:26px">
+      <h2>Services we offer</h2>
+      <p style="color:var(--muted)">From product strategy to pixel-perfect execution — these are the areas we specialise in and why they matter.</p>
 
-      <div class="services" style="margin-top:12px">
-        <article class="card reveal" aria-labelledby="s1">
+      <div class="grid-3" style="margin-top:12px">
+        <article class="card reveal">
           <div style="display:flex; gap:12px; align-items:flex-start">
             <div class="icon"><i class="fa-solid fa-code"></i></div>
             <div>
-              <h3 id="s1">Full‑stack Web & App Development</h3>
-              <p>Build reliable web platforms and cross-platform mobile apps. Scalable architecture, APIs, testing and DevOps.</p>
-              <ul style="color:var(--muted); margin-top:8px;">
-                <li>React / Next.js, Node, REST & GraphQL</li>
-                <li>Mobile: React Native / Flutter</li>
-                <li>Hosting, CI/CD & monitoring</li>
-              </ul>
+              <h3>Full‑stack Web & App Development</h3>
+              <p style="color:var(--muted)">Scalable architectures, clean APIs and cross-platform apps.</p>
+              <ul style="color:var(--muted); margin-top:8px"><li>React / Next.js, Node, GraphQL</li><li>React Native / Flutter mobile apps</li><li>CI/CD, monitoring, hosting</li></ul>
             </div>
           </div>
         </article>
 
-        <article class="card reveal" aria-labelledby="s2">
+        <article class="card reveal">
           <div style="display:flex; gap:12px; align-items:flex-start">
             <div class="icon"><i class="fa-solid fa-vector-square"></i></div>
             <div>
-              <h3 id="s2">UI / UX Design</h3>
-              <p>Research-led design, prototypes, and design systems that speed up development and improve usability.</p>
-              <ul style="color:var(--muted); margin-top:8px;">
-                <li>Figma / Adobe XD prototyping</li>
-                <li>Usability testing & accessibility</li>
-                <li>Design handoff & assets</li>
-              </ul>
+              <h3>UI / UX Design</h3>
+              <p style="color:var(--muted)">Research-led product design and accessible interfaces.</p>
+              <ul style="color:var(--muted); margin-top:8px"><li>Figma prototypes & handoff</li><li>Usability testing</li><li>Design systems</li></ul>
             </div>
           </div>
         </article>
 
-        <article class="card reveal" aria-labelledby="s3">
+        <article class="card reveal">
           <div style="display:flex; gap:12px; align-items:flex-start">
             <div class="icon"><i class="fa-solid fa-paint-brush"></i></div>
             <div>
-              <h3 id="s3">Graphics, Motion & Video</h3>
-              <p>Brand identity, 2D animation, motion graphics and video that bring your story to life and boost engagement.</p>
-              <ul style="color:var(--muted); margin-top:8px;">
-                <li>Branding & visual identity</li>
-                <li>2D animation, explainer videos & VFX</li>
-                <li>Social cutdowns & promotional edits</li>
-              </ul>
+              <h3>Graphics, Motion & Video</h3>
+              <p style="color:var(--muted)">Brand identity, 2D animation and promo videos that convert.</p>
+              <ul style="color:var(--muted); margin-top:8px"><li>Branding & identity</li><li>2D animation & explainer videos</li><li>Social cuts & promos</li></ul>
             </div>
           </div>
         </article>
+
       </div>
     </section>
 
     <!-- PORTFOLIO -->
-    <section id="portfolio" aria-labelledby="portfolio-heading" style="margin-top:26px">
+    <section id="portfolio" style="margin-top:26px">
       <div style="display:flex; justify-content:space-between; align-items:center">
-        <h2 id="portfolio-heading">Selected portfolio</h2>
-        <p style="color:var(--muted);">Examples matching our core skills: web, ui, branding, motion</p>
+        <h2>Selected portfolio</h2>
+        <p style="color:var(--muted)">Real work that maps to our services.</p>
       </div>
 
       <div class="portfolio" style="margin-top:12px">
-        <a class="pf-item" href="#contact">
-          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=60" alt="E‑Commerce Platform UI">
-          <div class="pf-tag">Web App</div>
-        </a>
-
-        <a class="pf-item" href="#contact">
-          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=60" alt="Fintech Dashboard UI">
-          <div class="pf-tag">UI/UX</div>
-        </a>
-
-        <a class="pf-item" href="#contact">
-          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=60" alt="Branding project">
-          <div class="pf-tag">Branding</div>
-        </a>
-
-        <a class="pf-item" href="#contact">
-          <img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?auto=format&fit=crop&w=1200&q=60" alt="Promo animation still">
-          <div class="pf-tag">Animation</div>
-        </a>
-
-        <a class="pf-item" href="#contact">
-          <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=60" alt="Mobile app screenshots">
-          <div class="pf-tag">Mobile</div>
-        </a>
-
-        <a class="pf-item" href="#contact">
-          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=60" alt="Explainer video still">
-          <div class="pf-tag">Video</div>
-        </a>
+        <a class="pf-item" href="#contact"><img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=60" alt="E‑Commerce Platform UI"><div class="pf-tag">Web App</div></a>
+        <a class="pf-item" href="#contact"><img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=60" alt="Fintech Dashboard UI"><div class="pf-tag">UI/UX</div></a>
+        <a class="pf-item" href="#contact"><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=60" alt="Branding"><div class="pf-tag">Branding</div></a>
+        <a class="pf-item" href="#contact"><img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?auto=format&fit=crop&w=1200&q=60" alt="Animation"><div class="pf-tag">Animation</div></a>
+        <a class="pf-item" href="#contact"><img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=60" alt="Mobile app"><div class="pf-tag">Mobile</div></a>
+        <a class="pf-item" href="#contact"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=60" alt="Video"><div class="pf-tag">Video</div></a>
       </div>
     </section>
 
-    <!-- PRICING -->
-    <section id="pricing" aria-labelledby="pricing-heading" style="margin-top:28px">
-      <h2 id="pricing-heading">Pricing (starter estimates)</h2>
-      <p style="color:var(--muted);">Transparent starter prices — final quotes after scoping. Prices shown in NGN, USD & EUR.</p>
+    <!-- PRICING & INSTALLMENTS -->
+    <section id="installments" style="margin-top:28px">
+  <h2>Flexible Installment Plans</h2>
+  <p style="color:var(--muted)">Make payments easier – choose daily, weekly or monthly installment options.</p>
+  <div class="pricing" style="margin-top:12px">
+    <div class="price card reveal"><div class="amount">Daily Plan</div><small>₦1,500/day</small></div>
+    <div class="price card reveal"><div class="amount">Weekly Plan</div><small>₦10,000/week</small></div>
+    <div class="price card reveal"><div class="amount">Monthly Plan</div><small>₦35,000/month</small></div>
+  </div>
+</section>
+
+<section id="pricing" style="margin-top:28px">
+      <h2>Pricing & flexible payment</h2>
+      <p style="color:var(--muted)">Starter estimates — final quotes after scoping. Flexible instalment plans below make working with us easier.</p>
 
       <div class="pricing" style="margin-top:12px">
+        <!-- Starter -->
         <div class="price card reveal">
-          <div style="display:flex; justify-content:space-between; align-items:center">
-            <div>
-              <div style="font-weight:800">Starter</div>
-              <small>Small sites, landing pages, basic branding</small>
-            </div>
-            <div style="text-align:right">
-              <div class="amount">₦40,000</div>
-              <small>$50 • €47</small>
-            </div>
+          <div class="plan"><div><strong>Starter</strong><div style="color:var(--muted)">Landing pages, small sites</div></div><div style="text-align:right"><div style="font-weight:800">₦40,000</div><small style="color:var(--muted)">$50 • €47</small></div></div>
+          <div class="installments">
+            <div class="pill">Daily: ₦2,000/day (20 days)</div>
+            <div class="pill">Weekly: ₦10,000/week (4 weeks)</div>
+            <div class="pill">Monthly: ₦40,000 (once)</div>
           </div>
-          <ul style="color:var(--muted); margin-top:10px">
-            <li>Responsive build</li>
-            <li>1 design round + 1 revision</li>
-            <li>Deployment & support (7 days)</li>
-          </ul>
+          <table class="price-table">
+            <tr><th>What's included</th><th>Notes</th></tr>
+            <tr><td>Responsive build</td><td>1 design round + 1 revision</td></tr>
+            <tr><td>Deployment & 7-day support</td><td>Optional maintenance</td></tr>
+          </table>
+          <div style="margin-top:10px"><a class="btn primary" href="#" onclick="choosePlan('Starter',40000)">Choose Starter</a></div>
         </div>
 
+        <!-- Business -->
         <div class="price card reveal">
-          <div style="display:flex; justify-content:space-between; align-items:center">
-            <div>
-              <div style="font-weight:800">Business</div>
-              <small>Small businesses & established brands</small>
-            </div>
-            <div style="text-align:right">
-              <div class="amount">₦180,000</div>
-              <small>$220 • €205</small>
-            </div>
+          <div class="plan"><div><strong>Business</strong><div style="color:var(--muted)">Small businesses & brands</div></div><div style="text-align:right"><div style="font-weight:800">₦180,000</div><small style="color:var(--muted)">$220 • €205</small></div></div>
+          <div class="installments">
+            <div class="pill">Daily: ₦9,000/day (20 days)</div>
+            <div class="pill">Weekly: ₦45,000/week (4 weeks)</div>
+            <div class="pill">Monthly: ₦60,000/month (3 months)</div>
           </div>
-          <ul style="color:var(--muted); margin-top:10px">
-            <li>Custom UI/UX</li>
-            <li>2 design rounds + 2 revisions</li>
-            <li>Performance optimisation</li>
-          </ul>
+          <table class="price-table">
+            <tr><th>What's included</th><th>Notes</th></tr>
+            <tr><td>Custom UI/UX</td><td>2 design rounds + 2 revisions</td></tr>
+            <tr><td>Performance optimisation</td><td>Delivery with tests</td></tr>
+          </table>
+          <div style="margin-top:10px"><a class="btn primary" href="#" onclick="choosePlan('Business',180000)">Choose Business</a></div>
         </div>
 
+        <!-- Enterprise -->
         <div class="price card reveal">
-          <div style="display:flex; justify-content:space-between; align-items:center">
-            <div>
-              <div style="font-weight:800">Enterprise</div>
-              <small>Complex products & long-term retainers</small>
-            </div>
-            <div style="text-align:right">
-              <div class="amount">₦650,000</div>
-              <small>$800 • €740</small>
-            </div>
+          <div class="plan"><div><strong>Enterprise</strong><div style="color:var(--muted)">Complex product & retainers</div></div><div style="text-align:right"><div style="font-weight:800">₦650,000</div><small style="color:var(--muted)">$800 • €740</small></div></div>
+          <div class="installments">
+            <div class="pill">Daily: ₦32,500/day (20 days)</div>
+            <div class="pill">Weekly: ₦162,500/week (4 weeks)</div>
+            <div class="pill">Monthly: ₦216,667/month (3 months)</div>
           </div>
-          <ul style="color:var(--muted); margin-top:10px">
-            <li>Full product & engineering team</li>
-            <li>Design systems & handoff</li>
-            <li>Retainers & SLAs available</li>
-          </ul>
+          <table class="price-table">
+            <tr><th>What's included</th><th>Notes</th></tr>
+            <tr><td>Full product & engineering team</td><td>Design systems & handoff</td></tr>
+            <tr><td>Retainers & SLAs</td><td>Priority support</td></tr>
+          </table>
+          <div style="margin-top:10px"><a class="btn primary" href="#" onclick="choosePlan('Enterprise',650000)">Choose Enterprise</a></div>
         </div>
       </div>
+
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" style="margin-top:28px">
-      <h2>About Creative08</h2>
-      <p style="color:var(--muted); max-width:66ch">Creative08 is a results-driven studio combining engineering, creative design and motion to help brands reach customers through elegant product experiences and memorable visuals. We focus on strong UX, careful engineering choices, and motion-driven storytelling that improves conversions.</p>
-
-      <div class="about-grid" style="margin-top:12px">
-        <div class="card reveal">
-          <div style="font-weight:700">Fast delivery</div>
-          <p style="color:var(--muted); margin-top:6px">Agile sprints, clear milestones and regular demos so you always know progress.</p>
+    <!-- TRUST & TESTIMONIALS -->
+    <section style="margin-top:28px">
+      <h2>Trusted by</h2>
+      <div class="trust" style="margin-top:12px">
+        <div style="display:flex; gap:10px; align-items:center; flex-wrap:wrap">
+          <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=600&q=40" alt="client" style="height:40px; border-radius:8px; object-fit:cover">
+          <img src="https://images.unsplash.com/photo-1542223616-3f0a9e3f6b31?auto=format&fit=crop&w=600&q=40" alt="client" style="height:40px; border-radius:8px; object-fit:cover">
+          <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=600&q=40" alt="client" style="height:40px; border-radius:8px; object-fit:cover">
         </div>
 
-        <div class="card reveal">
-          <div style="font-weight:700">Technical excellence</div>
-          <p style="color:var(--muted); margin-top:6px">Maintainable code, automated tests and hosting best practices to keep your product stable.</p>
+        <div style="margin-left:auto; display:flex; gap:12px">
+          <div class="testi">“They turned our idea into a product in 6 weeks — professional & fast.”</div>
+          <div class="testi">“Killer visuals and solid engineering.”</div>
         </div>
       </div>
     </section>
@@ -344,40 +379,35 @@
     <section id="contact" style="margin-top:28px">
       <h2>Contact</h2>
       <div style="display:flex; gap:18px; flex-direction:column;">
-        <div class="card reveal">
-          <div style="display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap">
-            <div>
-              <div style="font-weight:800">Start a project</div>
-              <div style="color:var(--muted); margin-top:6px">Quick response via WhatsApp or email.</div>
-            </div>
-            <div style="display:flex; gap:10px; align-items:center">
-              <a class="btn primary" href="https://wa.me/2348028354309"><i class="fab fa-whatsapp"></i> +234 802 835 4309</a>
-              <a class="btn ghost" href="mailto:franklinejiogu4@gmail.com"><i class="fa-regular fa-envelope"></i> franklinejiogu4@gmail.com</a>
-            </div>
+        <div class="card reveal" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap">
+          <div>
+            <div style="font-weight:800">Start a project</div>
+            <div style="color:var(--muted); margin-top:6px">Quick response via WhatsApp or email — we prefer WhatsApp for fast scoping.</div>
+          </div>
+          <div style="display:flex; gap:8px; align-items:center">
+            <a class="btn primary" href="https://wa.me/2348028354309"><i class="fab fa-whatsapp"></i> +234 802 835 4309</a>
+            <a class="btn ghost" href="mailto:franklinejiogu4@gmail.com"><i class="fa-regular fa-envelope"></i> franklinejiogu4@gmail.com</a>
           </div>
         </div>
 
         <div class="card reveal">
           <form onsubmit="handleSubmit(event)">
             <input id="name" name="name" placeholder="Your name" required />
-            <input id="email" name="email" placeholder="Your email" type="email" required style="margin-top:10px" />
-            <textarea id="message" name="message" placeholder="Brief project description" rows="4" required style="margin-top:10px"></textarea>
-            <div style="display:flex; gap:8px; margin-top:10px; align-items:center">
-              <button class="submit" type="submit">Start conversation</button>
-              <small style="color:var(--muted)">Or message us directly on WhatsApp.</small>
+            <input id="email" name="email" placeholder="Your email" type="email" required />
+            <textarea id="message" name="message" placeholder="Brief project description" rows="4" required></textarea>
+            <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap">
+              <button class="btn primary" type="submit">Start conversation</button>
+              <button type="button" class="btn ghost" onclick="openPaymentOptions()">See payment options</button>
+              <small style="color:var(--muted); align-self:center">Or message us directly on WhatsApp.</small>
             </div>
           </form>
         </div>
       </div>
     </section>
 
-    <footer>
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap">
-        <div style="display:flex; gap:10px; align-items:center">
-          <div style="font-weight:800; font-family:Montserrat, Inter, sans-serif">CREATIVE<span style="color:var(--pepper)">08</span></div>
-          <div style="color:var(--muted)">© <span id="year"></span> Creative08</div>
-        </div>
-
+    <footer style="margin-top:26px">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap">
+        <div style="display:flex; gap:10px; align-items:center"><div style="font-weight:800; font-family:Montserrat, Inter">CREATIVE<span style="color:var(--pepper)">08</span></div><div style="color:var(--muted)">© <span id="year"></span> Creative08</div></div>
         <div style="display:flex; gap:10px; align-items:center">
           <a href="#portfolio" style="color:var(--muted); text-decoration:none">Portfolio</a>
           <a href="https://wa.me/2348028354309" style="color:var(--muted); text-decoration:none">WhatsApp</a>
@@ -388,36 +418,45 @@
 
   </main>
 
+  <!-- Sticky whatsapp CTA -->
+  <div class="sticky-cta">
+    <a href="https://wa.me/2348028354309" class="btn primary" style="border-radius:999px;padding:12px 16px"><i class="fab fa-whatsapp"></i> Hire us</a>
+  </div>
+
+  <!-- Modal placeholder -->
+  <div id="modal" style="display:none"></div>
+
   <script>
-    // Initial theme setup
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const saved = localStorage.getItem('creative08:dark');
-    const root = document.documentElement;
-    function applyTheme(isDark){
-      if(isDark) document.body.classList.add('dark'); else document.body.classList.remove('dark');
-      document.getElementById('themeToggle').setAttribute('aria-pressed', isDark);
-    }
-    let dark = saved === null ? prefersDark : saved === '1';
-    applyTheme(dark);
-
-    document.getElementById('themeToggle').addEventListener('click', ()=>{
-      dark = !dark; localStorage.setItem('creative08:dark', dark ? '1' : '0'); applyTheme(dark);
-    });
-
-    // Loader hide after content loads
+    // remove loader after full load
     window.addEventListener('load', ()=>{
-      const loader = document.getElementById('loader');
-      setTimeout(()=>{ loader.style.opacity = '0'; loader.setAttribute('aria-hidden','true'); setTimeout(()=>loader.remove(),350); }, 900);
+      const l = document.getElementById('loader'); if(l){ l.style.transition='opacity 420ms ease'; l.style.opacity='0'; setTimeout(()=>l.remove(),480); }
     });
 
-    // Reveal on scroll
+    // theme handling (visible toggle & persistence)
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const saved = localStorage.getItem('creative08:dark');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let dark = saved === null ? prefersDark : saved === '1';
+    const apply = (d)=>{ document.body.classList.toggle('dark', !!d); themeToggle.setAttribute('aria-pressed', !!d); themeIcon.className = d ? 'fa-solid fa-sun' : 'fa-regular fa-moon'; }
+    apply(dark);
+    themeToggle.addEventListener('click', ()=>{ dark = !dark; localStorage.setItem('creative08:dark', dark ? '1' : '0'); apply(dark); });
+
+    // mobile menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', ()=>{
+      const open = mobileMenu.style.display === 'block';
+      mobileMenu.style.display = open ? 'none' : 'block';
+      hamburger.setAttribute('aria-expanded', String(!open));
+    });
+
+    // reveal on scroll
     const revealEls = document.querySelectorAll('.reveal');
-    const io = new IntersectionObserver((entries)=>{
-      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } });
-    }, {threshold:0.12});
+    const io = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); } }); }, {threshold:0.12});
     revealEls.forEach(el=>io.observe(el));
 
-    // Form submit -> open WhatsApp with prefilled message
+    // form submit -> open WhatsApp with prefilled message
     function handleSubmit(e){
       e.preventDefault();
       const name = encodeURIComponent(document.getElementById('name').value.trim());
@@ -428,11 +467,73 @@
       window.open(url, '_blank');
     }
 
-    // Fill footer year
+    // Choose plan -> show installment modal (built-in)
+    function choosePlan(name, amount){
+      // amount in NGN (integer)
+      openInstallmentModal(name, amount);
+    }
+
+    function openInstallmentModal(planName, amount){
+      const modal = document.getElementById('modal');
+      modal.innerHTML = `
+        <div class="modal-backdrop" role="dialog" aria-modal="true">
+          <div class="modal">
+            <h3>Choose payment option — ${planName}</h3>
+            <p style="color:var(--muted)">Total: ₦${amount.toLocaleString()}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px">
+              <button class="btn primary" onclick="startWhatsapp('${planName}','full',${amount})">Pay in full</button>
+              <button class="btn ghost" onclick="startWhatsapp('${planName}','monthly',${amount})">Monthly installment</button>
+              <button class="btn ghost" onclick="startWhatsapp('${planName}','weekly',${amount})">Weekly installment</button>
+              <button class="btn ghost" onclick="startWhatsapp('${planName}','daily',${amount})">Daily installment</button>
+            </div>
+            <div style="margin-top:12px; display:flex; gap:8px; justify-content:flex-end">
+              <button class="btn ghost" onclick="closeModal()">Cancel</button>
+            </div>
+          </div>
+        </div>
+      `;
+      modal.style.display = 'block';
+    }
+
+    function closeModal(){ const modal = document.getElementById('modal'); modal.style.display = 'none'; modal.innerHTML = ''; }
+
+    function startWhatsapp(planName, schedule, amount){
+      closeModal();
+      let note = '';
+      if(schedule === 'full') note = `I%20want%20to%20pay%20in%20full%20for%20the%20${planName}%20plan%20(₦${amount.toLocaleString()}).`;
+      if(schedule === 'monthly') note = `I%20prefer%20monthly%20installments%20for%20the%20${planName}%20plan%20(₦${amount.toLocaleString()}).%20Please%20share%20schedule.`;
+      if(schedule === 'weekly') note = `I%20prefer%20weekly%20installments%20for%20the%20${planName}%20plan%20(₦${amount.toLocaleString()}).%20Please%20share%20schedule.`;
+      if(schedule === 'daily') note = `I%20prefer%20daily%20installments%20for%20the%20${planName}%20plan%20(₦${amount.toLocaleString()}).%20Please%20share%20schedule.`;
+      const url = `https://wa.me/2348028354309?text=${note}`;
+      window.open(url, '_blank');
+    }
+
+    function openPaymentOptions(){
+      // quick open generic payment modal
+      openInstallmentModal('Custom', 0);
+    }
+
+    // ensure footer year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Small accessibility enhancement: focus first link when pressing 's'
+    // accessibility small enhancement: press "s" to go to services
     window.addEventListener('keydown', (e)=>{ if(e.key === 's' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); document.querySelector('a[href="#services"]').focus(); } });
+
+    // guard: make sure body doesn't overflow horizontally
+    document.documentElement.style.overflowX = 'hidden';
   </script>
+<script>
+// Enhanced responsiveness, ensure full width on smallest screens
+(function(){ document.querySelector('meta[name="viewport"]').setAttribute('content','width=device-width, initial-scale=1, maximum-scale=1');})();
+// Expanded dark/light toggle setup
+function toggleMode(){document.body.classList.toggle('dark');localStorage.setItem('theme',document.body.classList.contains('dark')?'dark':'light');}
+if(localStorage.getItem('theme')==='dark'){document.body.classList.add('dark');}
+// Additional engagement features
+window.onload=function(){
+  // Smooth scroll reveal
+  const sr = document.querySelectorAll('.reveal');
+  sr.forEach(el=>{el.style.opacity='1';el.style.transform='translateY(0)';});
+};
+</script>
 </body>
 </html>
